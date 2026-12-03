@@ -478,6 +478,10 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `BC-082` | `library/browsercontext-reuse.spec.ts` | reuse {launch, connect} › should work with routeWebSocket *(2 copies)* |
 | `BC-083` | `library/browsercontext-reuse.spec.ts` | reuse {launch, connect} › should update viewport and media *(2 copies)* |
 | `BC-084` | `library/browsercontext-basic.spec.ts` | should locate only visible elements when configured |
+| `BC-085` | `library/browsercontext-basic.spec.ts` | should not allow deviceScaleFactor with maximized viewport |
+| `BC-086` | `library/browsercontext-basic.spec.ts` | should not allow isMobile with maximized viewport |
+| `BC-087` | `library/browsercontext-basic.spec.ts` | should not allow maximized viewport in headless mode |
+| `BC-088` | `library/browsercontext-reuse.spec.ts` | reuse {launch, connect} › should restore maximized viewport after reset *(2 copies)* |
 
 ### BP — Browsers path
 
@@ -583,7 +587,6 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `BT-076` | `library/browsertype-connect.spec.ts` | {launchServer, run-server} › should upload large file *(2 copies)* |
 | `BT-077` | `library/browsertype-connect.spec.ts` | {launchServer, run-server} › should upload a folder *(2 copies)* |
 | `BT-078` | `library/browsertype-connect.spec.ts` | {launchServer, run-server} › setInputFiles should preserve lastModified timestamp *(2 copies)* |
-| `BT-079` | `library/browsertype-connect.spec.ts` | {launchServer, run-server} › should connect over http *(2 copies)* |
 | `BT-080` | `library/browsertype-connect.spec.ts` | {launchServer, run-server} › socks proxy › should forward non-forwarded requests *(2 copies)* |
 | `BT-081` | `library/browsertype-connect.spec.ts` | {launchServer, run-server} › socks proxy › should proxy localhost requests @smoke *(2 copies)* |
 | `BT-082` | `library/browsertype-connect.spec.ts` | {launchServer, run-server} › socks proxy › should proxy ipv6 localhost requests @smoke *(2 copies)* |
@@ -599,16 +602,16 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `BT-092` | `library/browsertype-connect.spec.ts` | launchServer only › cannot launch another browser |
 | `BT-093` | `library/browsertype-connect.spec.ts` | should refuse connecting when versions do not match |
 | `BT-094` | `library/browsertype-connect.spec.ts` | should filter local paths from unsafe launch options |
-| `BT-095` | `library/browsertype-connect.spec.ts` | should timeout after redirect when connecting over http |
 | `BT-096` | `library/browsertype-connect.spec.ts` | should not retain closed browsers in launch mode |
 | `BT-097` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 3.141.59 standalone chromium |
 | `BT-098` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 3.141.59 hub + node chromium |
-| `BT-099` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 4.8.3 standalone chromium |
-| `BT-100` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 4.8.3 hub + node chromium |
-| `BT-101` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 4.8.3 standalone chromium broken driver |
+| `BT-099` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 4.11.0 standalone chromium |
+| `BT-100` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 4.11.0 hub + node chromium |
+| `BT-101` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 4.11.0 standalone chromium broken driver |
 | `BT-102` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 3.141.59 standalone non-chromium |
 | `BT-103` | `library/browsertype-launch-selenium.spec.ts` | selenium grid 3.141.59 standalone chromium through run-driver |
 | `BT-104` | `library/browsertype-launch-server.spec.ts` | launch server › should handle timeout |
+| `BT-105` | `library/browsertype-connect.spec.ts` | run-server should exit when stdin closes |
 
 ### BU — Before unload
 
@@ -766,7 +769,11 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `CD-051` | `library/chromium/session.spec.ts` | should emit close event when page closes |
 | `CD-052` | `library/chromium/session.spec.ts` | should work with newBrowserCDPSession |
 | `CD-053` | `library/chromium/connect-over-cdp.spec.ts` | should connect when another client inspects a terminated shared worker |
-| `CD-054` | `library/chromium/connect-over-cdp.spec.ts` | should open a page in the background |
+| `CD-054` | `library/chromium/connect-over-cdp.spec.ts` | should not wait for a busy page longer than maxPageAttachTime |
+| `CD-055` | `library/chromium/connect-over-cdp.spec.ts` | should work with registered selector engines |
+| `CD-056` | `library/chromium/connect-over-cdp.spec.ts` | should respect the test id attribute in strict mode errors |
+| `CD-057` | `library/chromium/connect-over-cdp.spec.ts` | should connect to an existing page that activated a prerender |
+| `CD-058` | `library/chromium/connect-over-cdp.spec.ts` | should open a page in the background |
 
 ### CF — Code frame
 
@@ -1229,6 +1236,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `CK-219` | `library/unit/clock.spec.ts` | works with slow setTimeout in busy embedder when not paused |
 | `CK-220` | `library/page-clock.spec.ts` | while on pause › should keep timers scheduled during load pending when paused |
 | `CK-221` | `library/unit/clock.spec.ts` | runFor › should wait for an in-progress timer after replay pauses the clock |
+| `CK-222` | `library/unit/clock.spec.ts` | stubTimers › should keep EventTarget methods on performance |
 
 ### CL — Click
 
@@ -2246,6 +2254,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `EV-135` | `page/page-evaluate-no-stall.spec.ts` | should work |
 | `EV-136` | `page/page-evaluate-no-stall.spec.ts` | should throw while pending navigation |
 | `EV-137` | `page/page-evaluate-no-stall.spec.ts` | should throw when no main execution context |
+| `EV-138` | `page/page-evaluate.spec.ts` | should pass a deeply nested argument |
 
 ### EX — Expect
 
@@ -2579,6 +2588,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `EX-326` | `page/expect-with-snapshot.spec.ts` | matchers that should not include an aria snapshot › toMatchAriaSnapshot failure has no extra aria snapshot |
 | `EX-327` | `page/matchers.misc.spec.ts` | should outlive frame navigation |
 | `EX-328` | `page/matchers.misc.spec.ts` | should print no-locator-resolved error when locator matcher did not resolve to any element |
+| `EX-329` | `page/expect-to-have-text.spec.ts` | not.toHaveText › should preserve received text when negated normalized matches fail |
 
 ### FA — Favicon
 
@@ -3166,6 +3176,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `HA-112` | `library/har-websocket.spec.ts` | should respect PLAYWRIGHT\_HAR\_NO\_WEBSOCKET\_FRAMES |
 | `HA-113` | `library/har.spec.ts` | should store binary content with a textual mime type as base64 |
 | `HA-114` | `library/browsercontext-har.spec.ts` | should reject a malformed har.zip |
+| `HA-115` | `library/har.spec.ts` | tracing.startHar › should wait for response bodies added while flushing |
 
 ### HE — Headful
 
@@ -3187,6 +3198,11 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `HE-014` | `library/headful.spec.ts` | should click bottom row w/ infobar in OOPIF |
 | `HE-015` | `library/headful.spec.ts` | headless and headful should use same default fonts |
 | `HE-016` | `library/headful.spec.ts` | should have the same hyphen rendering on headless and headed |
+| `HE-017` | `library/headful.spec.ts` | maximized viewport › should create context in maximized window without entering fullscreen |
+| `HE-018` | `library/headful.spec.ts` | maximized viewport › should open shift-clicked links in maximized windows |
+| `HE-019` | `library/headful.spec.ts` | maximized viewport › should respect explicitly sized popup geometry |
+| `HE-020` | `library/headful.spec.ts` | maximized viewport › should override maximized viewport when resizing a page |
+| `HE-021` | `library/headful.spec.ts` | maximized viewport › should launch persistent context in maximized window |
 
 ### HS — HTTP server
 
@@ -3720,6 +3736,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `LO-197` | `library/locator-highlight.spec.ts` | Page.hideHighlight clears all locator highlights |
 | `LO-198` | `library/locator-highlight.spec.ts` | highlight should work with a custom selector engine that runs in the main world |
 | `LO-199` | `library/locator-highlight.spec.ts` | highlight should resolve relative to the frame of the locator |
+| `LO-200` | `page/locator-wait-for-function.spec.ts` | should throw when predicate rejects |
 
 ### MC — Multiple clients
 
@@ -3874,6 +3891,11 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `NA-094` | `library/browsercontext-base-url.spec.ts` | should not construct a new URL when valid URLs are passed |
 | `NA-095` | `library/browsercontext-base-url.spec.ts` | should be able to match a URL relative to its given URL with urlMatcher |
 | `NA-096` | `library/browsercontext-base-url.spec.ts` | should not construct a new URL with baseURL when a glob was used |
+| `NA-097` | `page/page-goto.spec.ts` | should navigate while a new service worker takes over |
+| `NA-098` | `page/page-goto.spec.ts` | should work with redirect chain through visited sites |
+| `NA-099` | `page/page-goto.spec.ts` | should fail request of a canceled cross-process navigation |
+| `NA-100` | `page/page-goto.spec.ts` | should report cross-process redirect chain back to the initial site |
+| `NA-101` | `page/page-goto.spec.ts` | should report cross-process redirect chain through visited {sites, sites with route} *(2 copies)* |
 
 ### NE — Network
 
@@ -4058,6 +4080,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `OO-027` | `library/chromium/oopif.spec.ts` | should navigate a local frame to oopif with frame.goto |
 | `OO-028` | `library/chromium/oopif.spec.ts` | should allow to re-connect to OOPIFs with CDP when iframes were there already |
 | `OO-029` | `library/chromium/oopif.spec.ts` | should report the whole frame tree when connecting over CDP to nested OOPIFs |
+| `OO-030` | `library/chromium/oopif.spec.ts` | should detach an oopif that was removed right after it went cross-process |
 
 ### PA — Page
 
@@ -4119,6 +4142,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `PA-054` | `library/page-close.spec.ts` | should reject response.finished if page closes |
 | `PA-055` | `library/page-close.spec.ts` | should not throw when continuing while page is closing |
 | `PA-056` | `library/page-close.spec.ts` | should not throw when continuing after page is closed |
+| `PA-057` | `page/page-basic.spec.ts` | should prefix the error message with the api name |
 
 ### PC — Playwright client
 
@@ -4595,6 +4619,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `SC-036` | `library/screencast-overlay.spec.ts` | should allow styles in overlay html |
 | `SC-037` | `library/screencast-overlay.spec.ts` | should show overlay above {dialog, popover} opened before it *(2 copies)* |
 | `SC-038` | `library/screencast-overlay.spec.ts` | should keep overlay above {dialog, popover} opened after it *(2 copies)* |
+| `SC-039` | `library/screencast.spec.ts` | start should record mp4 video in Chromium |
 
 ### SE — Selectors
 
@@ -5040,6 +5065,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `ST-030` | `page/page-localstorage.spec.ts` | localStorage and sessionStorage are independent |
 | `ST-031` | `page/page-localstorage.spec.ts` | storage methods are scoped to the current origin |
 | `ST-032` | `page/page-cache-storage.spec.ts` | CacheStorage entry should survive page.reload() |
+| `ST-033` | `library/browsercontext-storage-state.spec.ts` | should read IndexedDB values in the encoding of older versions |
 
 ### TA — Tap
 
@@ -5256,6 +5282,9 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `TV-134` | `library/snapshot-renderer.spec.ts` | stripAnsiEscapes should not exhibit polynomial backtracking |
 | `TV-135` | `library/snapshot-renderer.spec.ts` | stripAnsiEscapes handles common ANSI sequences after fix |
 | `TV-136` | `library/snapshot-renderer.spec.ts` | snapshot renderer selects the nearest out-of-order screencast frame |
+| `TV-137` | `library/snapshot-renderer.spec.ts` | snapshot renderer neutralizes declarative shadow roots |
+| `TV-138` | `library/snapshot-renderer.spec.ts` | snapshot renderer neutralizes link resource hints |
+| `TV-139` | `library/trace-viewer.spec.ts` | should not render link resource hints |
 
 ### TZ — Timezone
 
@@ -5534,6 +5563,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `WO-029` | `library/browsercontext-service-worker-policy.spec.ts` | block › blocks service worker registration |
 | `WO-030` | `library/browsercontext-service-worker-policy.spec.ts` | block › should not throw error on about:blank |
 | `WO-031` | `library/browsercontext-service-worker-policy.spec.ts` | block › should not throw error in opaque sandboxed iframe |
+| `WO-032` | `page/workers.spec.ts` | should run a shared worker after redirected dedicated workers |
 
 ### WS — WebSocket
 

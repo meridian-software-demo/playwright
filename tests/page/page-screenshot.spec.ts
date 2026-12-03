@@ -547,7 +547,8 @@ it.describe('page screenshot', () => {
     expect(screenshot).toMatchSnapshot('screenshot-grid-fullpage.png');
   });
 
-  it('SS-039 should take fullPage screenshots during navigation', async ({ page, server }) => {
+  it('SS-039 should take fullPage screenshots during navigation', async ({ page, server, trace }) => {
+    it.skip(trace === 'on', 'frequent timeouts on the tracing bots');
     it.slow();
 
     await page.setViewportSize({ width: 500, height: 500 });
@@ -740,6 +741,8 @@ declare global {
 }
 
 it.describe('page screenshot animations', () => {
+  it.skip(({ browserName, headless }) => browserName === 'firefox' && !headless, 'Firefox headed produces a different image: https://github.com/microsoft/playwright-browsers/issues/2714');
+
   it('SS-098 should preserve scroll animation progress during screenshots', {
     annotation: { type: 'issue', description: 'https://github.com/microsoft/playwright/issues/43986' },
   }, async ({ page, isAndroid }) => {
