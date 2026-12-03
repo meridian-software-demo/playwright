@@ -16,7 +16,7 @@
  */
 
 import { browserTest as it, expect } from '../config/browserTest';
-import { attachFrame } from '../config/utils';
+import { attachFrame, verifyViewport } from '../config/utils';
 
 it('BC-051 should not be visible in context.pages', async ({ contextFactory }) => {
   const context = await contextFactory();
@@ -189,4 +189,36 @@ it('BC-061 should keep selection in multiple pages', async ({ context }) => {
     });
     expect(range).toEqual({ rangeCount: 1, startOffset: 6, endOffset: 11 });
   }
+});
+
+it('BC-089 should click in a page opened in the background', async ({ contextFactory }) => {
+  const context = await contextFactory();
+  await context.newPage();
+  const page = await context.newPage({ background: true });
+  await page.setContent(`<button onclick="this.textContent = 'clicked'">click me</button>`);
+  await page.getByRole('button').click();
+  await expect(page.getByRole('button')).toHaveText('clicked');
+});
+
+it('BC-090 should keep the viewport size of a page opened in the background', async ({ contextFactory }) => {
+  const context = await contextFactory({ viewport: { width: 500, height: 400 } });
+  const page1 = await context.newPage();
+  const page2 = await context.newPage({ background: true });
+  await verifyViewport(page2, 500, 400);
+  await page2.setViewportSize({ width: 300, height: 200 });
+  await verifyViewport(page2, 300, 200);
+  await verifyViewport(page1, 500, 400);
+});
+
+it('BC-091 should keep the window active when a page opens in the background', async ({ contextFactory, browserName, headless }) => {
+  it.skip(browserName !== 'firefox', 'Only Firefox tells the page that its window is not active');
+  it.skip(!headless, 'In headed mode, the window manager selects the active window');
+  const context = await contextFactory();
+  const page = await context.newPage();
+  const isWindowActive = () => page.evaluate(() => !document.documentElement.matches(':-moz-window-inactive'));
+  await context.newPage({ background: true });
+  expect(await isWindowActive()).toBe(true);
+  // A page that is not in the background opens in a new window, and that window becomes the active one.
+  await context.newPage();
+  await expect.poll(isWindowActive).toBe(false);
 });

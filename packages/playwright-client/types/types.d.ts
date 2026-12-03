@@ -10397,8 +10397,13 @@ export interface BrowserContext {
    */
   newPage(options?: {
     /**
-     * Whether to open the page in the background, without making its tab the selected one. Defaults to `false`. Only
-     * supported in Chromium.
+     * Whether to open the page in the background. Defaults to `false`.
+     *
+     * A background page does not become the active page of the browser. Chromium and Firefox open it in a tab that is not
+     * selected. WebKit opens it in a window that stays behind the other windows and does not take focus.
+     *
+     * Chromium headless shell and headless WebKit have no tabs and no windows, they ignore this option. When the browser
+     * context has no other pages, Firefox opens the page in a new window, and that window becomes the active one.
      */
     background?: boolean;
   }): Promise<Page>;

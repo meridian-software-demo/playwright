@@ -850,8 +850,8 @@ scheme.BrowserContextGrantPermissionsParams = tObject({
   origin: tString,
 });
 scheme.BrowserContextGrantPermissionsResult = tOptional(tObject({}));
-scheme.BrowserContextNewPageParams = tObject({
-  background: tOptional(tBoolean),
+scheme.BrowserContextNewPageParams = tObject({}, {
+  background: tBoolean,
 });
 scheme.BrowserContextNewPageResult = tObject({
   page: tChannel(['Page']),
