@@ -2830,6 +2830,8 @@ subsystem, add a row to the Subsystems table. Then update this file:
 | `FE-186` | `library/browsercontext-fetch-happy-eyeballs.spec.ts` | get should work on request fixture |
 | `FE-187` | `library/browsercontext-fetch-happy-eyeballs.spec.ts` | https post should work with ignoreHTTPSErrors option |
 | `FE-188` | `library/browsercontext-fetch-happy-eyeballs.spec.ts` | should work with ip6 and port as the host |
+| `FE-189` | `library/global-fetch-cookie.spec.ts` | should send cookies with longer paths first |
+| `FE-190` | `library/browsercontext-fetch.spec.ts` | should send browser context cookies with longer paths first |
 
 ### FF — Firefox
 
