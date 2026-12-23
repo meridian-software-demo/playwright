@@ -37,4 +37,4 @@ export function monotonicTime(): number {
 }
 
 export const DEFAULT_PLAYWRIGHT_TIMEOUT = 30_000;
-export const DEFAULT_PLAYWRIGHT_LAUNCH_TIMEOUT = 3 * 60 * 1000; // 3 minutes
+export const DEFAULT_PLAYWRIGHT_LAUNCH_TIMEOUT = 3 * 60 * 1_000; // 3 minutes
